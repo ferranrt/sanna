@@ -1,21 +1,27 @@
-# Next.js template
+# Sanna Benestar
 
-This is a Next.js template with shadcn/ui.
+Web del centre de bellesa orgànica i benestar Sanna, a Palamós.
 
-## Adding components
-
-To add components to your app, run the following command:
+## Desenvolupament
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `components` directory.
+## Contingut i imatges
 
-## Using components
+Els textos, preus i dades de contacte viuen a `lib/site.ts` i `lib/content.ts`.
 
-To use the components in your app, import them as follows:
+Les fotografies encara no estan pujades. El web mostra marcs reservats. Desa les imatges a `public/images/` amb els noms indicats a `public/images/README.md`.
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+## Pàgines
+
+- `/` inici
+- `/tractaments/`
+- `/tractaments/benestar/`
+- `/tractaments/cosmetica/`
+- `/tractaments/rituals-i-events/`
+- `/sobre-nosaltres/`
+- `/contacta/`
+- pàgines legals

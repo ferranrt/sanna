@@ -1,0 +1,80 @@
+import type { Metadata } from "next"
+
+import { ContactForm } from "@/components/site/contact-form"
+import { PageHero } from "@/components/site/page-hero"
+import { site } from "@/lib/site"
+
+export const metadata: Metadata = {
+  title: "Contacte i reserves a Palamós",
+  description:
+    "Reserva a Sanna Benestar: Carrer Josep Fàbrega i Pou 32, Palamós. Telèfon i WhatsApp 607 57 54 25. Correu info@sannabenestar.com.",
+  alternates: { canonical: "/contacta/" },
+}
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Contacte"
+        title="Reserva una sessió o demana assessorament"
+        description="Gestionem les reserves per WhatsApp, telèfon o correu. Explica'ns què necessites i t'ajudem a trobar el millor moment."
+        imageLabel="Façana o entrada del centre a Palamós"
+        imageSlot="espai.jpg"
+      />
+      <section className="container-sanna grid gap-8 pb-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="space-y-6">
+          <div className="rounded-[1.6rem] border border-border bg-card p-6">
+            <h2 className="text-3xl">Dades de contacte</h2>
+            <ul className="mt-4 space-y-3 text-muted-foreground">
+              <li>
+                Telèfon i WhatsApp:{" "}
+                <a className="text-foreground" href={`tel:${site.phoneTel}`}>
+                  {site.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                Correu:{" "}
+                <a className="text-foreground" href={`mailto:${site.email}`}>
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                Adreça:{" "}
+                <a
+                  className="text-foreground"
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {site.address.full}
+                </a>
+              </li>
+              <li>
+                Instagram:{" "}
+                <a
+                  className="text-foreground"
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  @sannabenestar
+                </a>
+              </li>
+            </ul>
+            <p className="mt-4 text-sm text-muted-foreground">
+              L&apos;horari d&apos;obertura es confirmarà aviat en aquesta
+              pàgina. Mentrestant, consulta disponibilitat en reservar.
+            </p>
+          </div>
+          <iframe
+            title="Mapa de Sanna Benestar a Palamós"
+            src={site.mapsEmbed}
+            className="h-72 w-full rounded-[1.6rem] border border-border"
+            loading="lazy"
+          />
+        </div>
+        <ContactForm />
+      </section>
+    </>
+  )
+}

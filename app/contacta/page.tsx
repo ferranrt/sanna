@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contacte"
         title="Reserva una sessió o demana assessorament"
-        description="Gestionem les reserves per WhatsApp, telèfon o correu. Explica'ns què necessites i t'ajudem a trobar el millor moment."
+        description="Envia el formulari, escriu per WhatsApp o truca'ns. Explica'ns què necessites i t'ajudem a trobar el millor moment."
         imageLabel="Façana o entrada del centre a Palamós"
         imageSlot="espai.jpg"
       />

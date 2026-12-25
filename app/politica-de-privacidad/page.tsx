@@ -25,8 +25,10 @@ export default function PrivacyPage() {
         </p>
         <p>
           La base jurídica és el teu consentiment i, si escau, l&apos;execució
-          d&apos;un servei demanat. No venem dades a tercers. WhatsApp i el
-          correu electrònic poden implicar transferències segons les condicions
+          d&apos;un servei demanat. No venem dades a tercers. Les consultes del
+          formulari s&apos;envien al correu del centre i a un bot de Telegram
+          perquè l&apos;equip les pugui atendre. WhatsApp, el correu electrònic
+          i Telegram poden implicar transferències segons les condicions
           d&apos;aquests serveis.
         </p>
         <p>

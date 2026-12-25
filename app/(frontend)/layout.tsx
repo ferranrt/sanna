@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Cormorant_Garamond, Outfit } from "next/font/google"
 
-import "./globals.css"
+import "../globals.css"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import { JsonLd, localBusinessJsonLd } from "@/components/site/json-ld"

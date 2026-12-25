@@ -4,8 +4,10 @@ import Link from "next/link"
 import { CtaBand } from "@/components/site/cta-band"
 import { ImagePlaceholder } from "@/components/site/image-placeholder"
 import { JsonLd, faqJsonLd } from "@/components/site/json-ld"
+import { PostCard } from "@/components/site/post-card"
 import { buttonVariants } from "@/components/ui/button"
 import { faqs } from "@/lib/content"
+import { getPublishedPosts } from "@/lib/payload"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -40,7 +42,11 @@ const pillars = [
   },
 ]
 
-export default function HomePage() {
+export const revalidate = 60
+
+export default async function HomePage() {
+  const posts = await getPublishedPosts(3)
+
   return (
     <>
       <JsonLd data={faqJsonLd(faqs)} />
@@ -177,6 +183,25 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {posts.length > 0 ? (
+        <section className="container-sanna pb-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-4xl">Del blog de Sanna</h2>
+            <Link
+              href="/blog/"
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Veure tots els articles
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="container-sanna">
         <h2 className="text-4xl">Preguntes freqüents</h2>

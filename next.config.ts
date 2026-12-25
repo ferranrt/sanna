@@ -1,7 +1,16 @@
 import type { NextConfig } from "next"
+import { withPayload } from "@payloadcms/next/withPayload"
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**.supabase.co",
+      },
+    ],
+  },
   async redirects() {
     return [
       {
@@ -18,4 +27,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default nextConfig
+export default withPayload(nextConfig)

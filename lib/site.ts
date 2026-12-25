@@ -33,6 +33,7 @@ export const navItems = [
   { href: "/tractaments/cosmetica/", label: "Cosmètica" },
   { href: "/tractaments/rituals-i-events/", label: "Rituals" },
   { href: "/sobre-nosaltres/", label: "Sanna" },
+  { href: "/blog/", label: "Blog" },
   { href: "/contacta/", label: "Contacte" },
 ] as const
 
@@ -41,6 +42,7 @@ export const primaryNav = [
   { href: "/tractaments/cosmetica/", label: "Cosmètica" },
   { href: "/tractaments/rituals-i-events/", label: "Rituals" },
   { href: "/sobre-nosaltres/", label: "Sanna" },
+  { href: "/blog/", label: "Blog" },
   { href: "/contacta/", label: "Contacte" },
 ] as const
 

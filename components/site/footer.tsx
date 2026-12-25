@@ -47,6 +47,9 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/blog/">Blog</Link>
+            </li>
+            <li>
               <Link href="/aviso-legal/">Avís legal</Link>
             </li>
             <li>

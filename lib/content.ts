@@ -302,7 +302,7 @@ export const faqs = [
   {
     question: "Com puc reservar una sessió a Sanna Benestar?",
     answer:
-      "Pots reservar per WhatsApp, telèfon o correu electrònic. Truca o escriu al 607 57 54 25 o a info@sannabenestar.com i t'indiquem disponibilitat.",
+      "Pots reservar amb el formulari de contacte, per WhatsApp, telèfon o correu electrònic. Truca o escriu al 607 57 54 25 o a info@sannabenestar.com i t'indiquem disponibilitat.",
   },
   {
     question: "On és el centre de bellesa Sanna?",

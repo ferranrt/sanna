@@ -46,11 +46,18 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Sanna Benestar | Centre de bellesa orgànica a Palamós",
     description: site.description,
+    images: [
+      {
+        url: "/images/hero-inici.jpg",
+        alt: "Entrada de Sanna Benestar a Palamós",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sanna Benestar | Centre de bellesa orgànica a Palamós",
     description: site.description,
+    images: ["/images/hero-inici.jpg"],
   },
   robots: {
     index: true,

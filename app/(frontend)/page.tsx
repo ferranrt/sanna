@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 
 import { CtaBand } from "@/components/site/cta-band"
@@ -50,12 +51,15 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={faqJsonLd(faqs)} />
-      <section className="relative">
-        <ImagePlaceholder
-          label="Fotografia principal del centre o d'un ritual Sanna"
-          slot="hero-inici.jpg"
-          aspect="hero"
-          className="rounded-none"
+      <section className="relative min-h-[70vh] overflow-hidden md:min-h-[78vh]">
+        <Image
+          src="/images/hero-inici.jpg"
+          alt="Entrada de Sanna Benestar a Palamós, amb parets de pedra, orquídies i cosmètica natural"
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-[center_35%]"
         />
         <div className="absolute inset-0 bg-linear-to-t from-[#3a2f2b]/70 via-[#3a2f2b]/25 to-transparent" />
         <div className="absolute inset-x-0 bottom-0">

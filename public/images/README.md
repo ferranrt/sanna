@@ -23,4 +23,4 @@ Després es podran connectar als espais reservats del web.
 | `equip.jpg` | Equip o terapeuta |
 | `og.jpg` | Imatge per compartir a xarxes (1200×630) |
 
-Mentrestant, el web mostra marcs reservats amb una etiqueta de cada fotografia.
+La portada ja utilitza `hero-inici.jpg`. La resta d'espais mostren marcs reservats fins que es pugi cada fotografia.

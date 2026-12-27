@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
-import { CtaBand } from "@/components/site/cta-band"
-import { PostCard } from "@/components/site/post-card"
-import { getPublishedPosts } from "@/lib/payload"
+import { CtaBand } from "@/modules/site/ui/cta-band"
+import { PostCard } from "@/modules/blog/ui/post-card"
+import { getPublishedPosts } from "@/modules/blog/application/get-published-posts"
 
 export const metadata: Metadata = {
   title: "Blog de benestar i bellesa orgànica",

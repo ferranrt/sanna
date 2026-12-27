@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
-import { getPublishedPosts } from "@/lib/payload"
-import { site } from "@/lib/site"
+import { getPublishedPosts } from "@/modules/blog/application/get-published-posts"
+import { site } from "@/modules/site/domain/site"
 
 const routes = [
   "/",

@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 
-import { CtaBand } from "@/components/site/cta-band"
-import { ImagePlaceholder } from "@/components/site/image-placeholder"
-import { PageHero } from "@/components/site/page-hero"
-import { TreatmentList } from "@/components/site/treatment-list"
-import { bodyTreatments, faceTreatments } from "@/lib/content"
+import { bodyTreatments, faceTreatments } from "@/modules/site/domain/content"
+import { siteImages } from "@/modules/site/domain/images"
+import { PageHero } from "@/modules/site/ui/page-hero"
+import { TreatmentList } from "@/modules/site/ui/treatment-list"
+import { CtaBand } from "@/modules/site/ui/cta-band"
+import { LandingPicture } from "@/modules/site/ui/landing-picture"
 
 export const metadata: Metadata = {
   title: "Massatges i facials de benestar a Palamós",
@@ -21,7 +22,7 @@ export default function WellnessPage() {
         title="Massatges i facials per tornar a l'equilibri"
         description="Tractaments corporals i facials pensats per alliberar tensions, drenar, oxigenar la pell i recuperar una pausa real. Cada sessió s'adapta al moment que vius."
         imageLabel="Massatge de benestar a Sanna"
-        imageSlot="benestar.jpg"
+        imageSrc={siteImages.wellness.hero}
       />
       <div className="container-sanna pb-8">
         <TreatmentList title="Benestar corporal" items={bodyTreatments} />
@@ -31,9 +32,9 @@ export default function WellnessPage() {
         />
 
         <section className="mt-14 grid items-center gap-8 md:grid-cols-2">
-          <ImagePlaceholder
-            label="Massatge Dolça mare durant l'embaràs"
-            slot="dolca-mare.jpg"
+          <LandingPicture
+            alt="Massatge Dolça mare durant l'embaràs"
+            src={siteImages.wellness.dolcaMare}
             aspect="portrait"
           />
           <div>

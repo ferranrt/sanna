@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 
-import { CtaBand } from "@/components/site/cta-band"
-import { ImagePlaceholder } from "@/components/site/image-placeholder"
-import { PageHero } from "@/components/site/page-hero"
-import { productGroups } from "@/lib/content"
+import { PageHero } from "@/modules/site/ui/page-hero"
+import { CtaBand } from "@/modules/site/ui/cta-band"
+import { productGroups } from "@/modules/site/domain/content"
+import { siteImages } from "@/modules/site/domain/images"
+import { LandingPicture } from "@/modules/site/ui/landing-picture"
 
 export const metadata: Metadata = {
   title: "Cosmètica orgànica i natural Sanna",
@@ -20,7 +21,7 @@ export default function CosmeticsPage() {
         title="Et posaries a la pell alguna cosa que no et podries menjar?"
         description="La línia Sanna combina naturalesa i ciència amb fórmules avançades, respectuoses i amb resultats visibles. Cosmètica orgànica per a la cura diària de la pell, al centre i a casa."
         imageLabel="Línia completa de cosmètica Sanna"
-        imageSlot="bellesa.jpg"
+        imageSrc={siteImages.cosmetics.hero}
       />
       <div className="container-sanna space-y-16 pb-8">
         {productGroups.map((group, index) => (
@@ -28,21 +29,17 @@ export default function CosmeticsPage() {
             key={group.id}
             className="grid items-start gap-8 md:grid-cols-2"
           >
-            <ImagePlaceholder
-              label={group.imageLabel}
-              slot={
-                [
-                  "productes-neteja.jpg",
-                  "productes-oleoserum.jpg",
-                  "productes-sensibles.jpg",
-                  "productes-emulsions.jpg",
-                  "productes-sol.jpg",
-                  "productes-cos.jpg",
-                ][index] ?? "bellesa.jpg"
+            <LandingPicture
+              src={
+                siteImages.cosmetics.groups[
+                  group.id as keyof typeof siteImages.cosmetics.groups
+                ] ?? siteImages.cosmetics.fallback
               }
+              alt={group.imageLabel}
               aspect="portrait"
               className={index % 2 === 1 ? "md:order-2" : undefined}
             />
+
             <div>
               <h2 className="text-4xl">{group.title}</h2>
               <p className="mt-3 text-muted-foreground">{group.intro}</p>

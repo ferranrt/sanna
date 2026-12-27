@@ -1,3 +1,4 @@
+import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 import { postgresAdapter } from "@payloadcms/db-postgres"
@@ -21,6 +22,35 @@ const s3Enabled = Boolean(
   process.env.S3_ENDPOINT
 )
 
+function postgresPool() {
+  const connectionString = process.env.DATABASE_URL || ""
+  const usesSupabase =
+    connectionString.includes("supabase.co") ||
+    connectionString.includes("pooler.supabase.com")
+
+  if (!usesSupabase) {
+    return { connectionString }
+  }
+
+  // node-pg treats sslmode=require as verify-full against Node's CAs.
+  // Supabase uses its own root, so verification needs this certificate.
+  const cleaned = connectionString
+    .replace(/([?&])sslmode=[^&]*/g, "$1")
+    .replace(/\?&/, "?")
+    .replace(/[?&]$/, "")
+
+  return {
+    connectionString: cleaned,
+    ssl: {
+      rejectUnauthorized: true,
+      ca: fs.readFileSync(
+        path.resolve(dirname, "certs/prod-ca-2021.crt"),
+        "utf8"
+      ),
+    },
+  }
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -39,9 +69,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URL || "",
-    },
+    pool: postgresPool(),
     disableCreateDatabase: true,
   }),
   sharp,

@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 
-import { ContactForm } from "@/components/site/contact-form"
-import { PageHero } from "@/components/site/page-hero"
-import { site } from "@/lib/site"
+import { ContactForm } from "@/modules/contact/ui/contact-form"
+import { siteImages } from "@/modules/site/domain/images"
+import { PageHero } from "@/modules/site/ui/page-hero"
+import { site } from "@/modules/site/domain/site"
 
 export const metadata: Metadata = {
   title: "Contacte i reserves a Palamós",
@@ -19,7 +20,7 @@ export default function ContactPage() {
         title="Reserva una sessió o demana assessorament"
         description="Envia el formulari, escriu per WhatsApp o truca'ns. Explica'ns què necessites i t'ajudem a trobar el millor moment."
         imageLabel="Façana o entrada del centre a Palamós"
-        imageSlot="espai.jpg"
+        imageSrc={siteImages.contact.hero}
       />
       <section className="container-sanna grid gap-8 pb-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-6">

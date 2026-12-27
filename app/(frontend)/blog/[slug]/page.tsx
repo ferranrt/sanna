@@ -3,16 +3,16 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import { CtaBand } from "@/components/site/cta-band"
-import { PostRichText } from "@/components/site/rich-text"
+import { CtaBand } from "@/modules/site/ui/cta-band"
+import { PostRichText } from "@/modules/blog/ui/rich-text"
+import { getPublishedPostBySlug } from "@/modules/blog/application/get-published-post-by-slug"
+import { getPublishedPosts } from "@/modules/blog/application/get-published-posts"
 import {
   formatPostDate,
-  getPublishedPostBySlug,
-  getPublishedPosts,
   isCategory,
   isMedia,
   mediaUrl,
-} from "@/lib/payload"
+} from "@/modules/blog/domain/post"
 
 type Args = {
   params: Promise<{

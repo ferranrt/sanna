@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { CtaBand } from "@/components/site/cta-band"
-import { ImagePlaceholder } from "@/components/site/image-placeholder"
-import { PageHero } from "@/components/site/page-hero"
+import { imageSlot, siteImages } from "@/modules/site/domain/images"
+import { CtaBand } from "@/modules/site/ui/cta-band"
+import { ImagePlaceholder } from "@/modules/site/ui/image-placeholder"
+import { PageHero } from "@/modules/site/ui/page-hero"
 
 export const metadata: Metadata = {
   title: "Tractaments de benestar, cosmètica i rituals",
@@ -17,21 +18,21 @@ const areas = [
     href: "/tractaments/benestar/",
     title: "Benestar",
     text: "Massatges corporals, facials Yipsophilia i el massatge Dolça mare per a l'embaràs.",
-    slot: "benestar.jpg",
+    slot: imageSlot(siteImages.treatments.wellness),
     label: "Tractament de benestar",
   },
   {
     href: "/tractaments/cosmetica/",
     title: "Cosmètica",
     text: "Neteja, sèrums, emulsions, cures solars i productes corporals de la línia Sanna.",
-    slot: "bellesa.jpg",
+    slot: imageSlot(siteImages.treatments.cosmetics),
     label: "Cosmètica orgànica Sanna",
   },
   {
     href: "/tractaments/rituals-i-events/",
     title: "Rituals i events",
     text: "Rituals holístics, DuoRelax en cabina doble i tallers facials per compartir.",
-    slot: "rituals.jpg",
+    slot: imageSlot(siteImages.treatments.rituals),
     label: "Ritual o experiència Sanna",
   },
 ]
@@ -44,7 +45,7 @@ export default function TreatmentsPage() {
         title="La bellesa natural i saludable"
         description="La pell té un paper essencial en l'organisme. A Sanna en respectem l'estructura, el ritme natural i la capacitat de renovar-se, amb cures que acompanyen el cos sense forçar-lo."
         imageLabel="Ambient de cabina o productes de tractament"
-        imageSlot="espai.jpg"
+        imageSrc={siteImages.treatments.hero}
       />
       <section className="container-sanna grid gap-6 pb-8 md:grid-cols-3">
         {areas.map((area) => (

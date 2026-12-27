@@ -8,7 +8,7 @@ import {
   lexicalEditor,
 } from "@payloadcms/richtext-lexical"
 
-import { slugify } from "../lib/slugify"
+import { slugify } from "../src/modules/blog/domain/slugify"
 
 function revalidateBlog(slug?: string | null) {
   revalidatePath("/blog/")

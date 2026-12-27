@@ -2,11 +2,13 @@ import type { Metadata } from "next"
 import { Cormorant_Garamond, Outfit } from "next/font/google"
 
 import "../globals.css"
-import { Footer } from "@/components/site/footer"
-import { Header } from "@/components/site/header"
-import { JsonLd, localBusinessJsonLd } from "@/components/site/json-ld"
-import { site } from "@/lib/site"
-import { cn } from "@/lib/utils"
+
+import { siteImages } from "@/modules/site/domain/images"
+import { site } from "@/modules/site/domain/site"
+import { Footer } from "@/modules/site/ui/footer"
+import { Header } from "@/modules/site/ui/header"
+import { JsonLd, localBusinessJsonLd } from "@/modules/site/ui/json-ld"
+import { cn } from "@/shared/lib/utils"
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -15,7 +17,7 @@ const outfit = Outfit({
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-heading",
 })
 
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/images/hero-inici.jpg",
+        url: siteImages.seo.openGraph,
         alt: "Entrada de Sanna Benestar a Palamós",
       },
     ],
@@ -57,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sanna Benestar | Centre de bellesa orgànica a Palamós",
     description: site.description,
-    images: ["/images/hero-inici.jpg"],
+    images: [siteImages.seo.openGraph],
   },
   robots: {
     index: true,

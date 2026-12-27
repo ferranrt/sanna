@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 
-import { CtaBand } from "@/components/site/cta-band"
-import { ImagePlaceholder } from "@/components/site/image-placeholder"
-import { PageHero } from "@/components/site/page-hero"
+import { siteImages } from "@/modules/site/domain/images"
+import { CtaBand } from "@/modules/site/ui/cta-band"
+import { PageHero } from "@/modules/site/ui/page-hero"
+import { LandingPicture } from "@/modules/site/ui/landing-picture"
 
 export const metadata: Metadata = {
   title: "Sobre Sanna, bellesa orgànica a Palamós",
@@ -19,7 +20,7 @@ export default function AboutPage() {
         title="Un oasi de calma a Palamós"
         description="Sanna neix de la fusió entre bellesa i benestar. Confiem en la combinació de naturalesa i ciència, amb cosmètics de fórmules úniques, avançades i respectuoses."
         imageLabel="Equip o espai de rebuda de Sanna"
-        imageSlot="equip.jpg"
+        imageSrc={siteImages.about.hero}
       />
       <section className="container-sanna grid gap-8 pb-8 md:grid-cols-2">
         <div className="space-y-4 leading-relaxed text-muted-foreground">
@@ -42,9 +43,10 @@ export default function AboutPage() {
             calma al cos.
           </p>
         </div>
-        <ImagePlaceholder
-          label="Detall de l'espai, plantes o cabina"
-          slot="espai.jpg"
+        <LandingPicture
+          alt="Detall de l'espai, plantes o cabina"
+          src={siteImages.about.space}
+
           aspect="portrait"
         />
       </section>

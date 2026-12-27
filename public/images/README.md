@@ -1,26 +1,7 @@
-# Imatges pendents de pujar
+# Imatges del web
 
-Quan tingueu les fotografies, deseu-les en aquesta carpeta amb aquests noms.
-Després es podran connectar als espais reservats del web.
+Les rutes que fa servir cada secció són a `src/modules/site/domain/images.ts`.
 
-| Fitxer | Ús |
-| --- | --- |
-| `logo.png` | Logotip de Sanna |
-| `hero-inici.jpg` | Portada de la pàgina d'inici |
-| `benestar.jpg` | Secció i pàgina de benestar |
-| `bellesa.jpg` | Cosmètica i cura de la pell |
-| `rituals.jpg` | Rituals i experiències |
-| `espai.jpg` | Interior del centre a Palamós |
-| `dolca-mare.jpg` | Massatge d'embaràs |
-| `productes-neteja.jpg` | Sabes de bambú i llet virginal |
-| `productes-oleoserum.jpg` | Oleosèrum |
-| `productes-sensibles.jpg` | Bàlsam i micronitzat |
-| `productes-emulsions.jpg` | Cremes facials |
-| `productes-sol.jpg` | Cures solars |
-| `productes-cos.jpg` | Emulsions corporals |
-| `duorelax.jpg` | Cabina doble |
-| `taller-facial.jpg` | Taller facial |
-| `equip.jpg` | Equip o terapeuta |
-| `og.jpg` | Imatge per compartir a xarxes (1200×630) |
+Les fotografies actives es desen en aquesta carpeta. Les que ara no usa cap pàgina són a `stock/`.
 
-La portada ja utilitza `hero-inici.jpg`. La resta d'espais mostren marcs reservats fins que es pugi cada fotografia.
+Si una ruta del catàleg encara no té fitxer, la pàgina mostra el marc reservat o la imatge trencada fins que es pugi.

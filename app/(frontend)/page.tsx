@@ -2,15 +2,17 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-import { CtaBand } from "@/components/site/cta-band"
-import { ImagePlaceholder } from "@/components/site/image-placeholder"
-import { JsonLd, faqJsonLd } from "@/components/site/json-ld"
-import { PostCard } from "@/components/site/post-card"
-import { buttonVariants } from "@/components/ui/button"
-import { faqs } from "@/lib/content"
-import { getPublishedPosts } from "@/lib/payload"
-import { site } from "@/lib/site"
-import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/shared/ui/button"
+import { faqs } from "@/modules/site/domain/content"
+import { FaqAccordion } from "@/modules/site/ui/faq-accordion"
+import { getPublishedPosts } from "@/modules/blog/application/get-published-posts"
+import { site } from "@/modules/site/domain/site"
+import { siteImages } from "@/modules/site/domain/images"
+import { cn } from "@/shared/lib/utils"
+import { PostCard } from "@/modules/blog/ui/post-card"
+import { CtaBand } from "@/modules/site/ui/cta-band"
+import { faqJsonLd, JsonLd } from "@/modules/site/ui/json-ld"
+import { LandingPicture } from "@/modules/site/ui/landing-picture"
 
 export const metadata: Metadata = {
   title: "Sanna Benestar | Centre de bellesa orgànica a Palamós",
@@ -24,21 +26,21 @@ const pillars = [
     href: "/tractaments/benestar/",
     title: "Benestar corporal i facial",
     text: "Massatges i facials personalitzats per alliberar tensions, drenar i retornar la calma.",
-    slot: "benestar.jpg",
+    src: siteImages.home.wellness,
     label: "Sessió de massatge o facial al centre",
   },
   {
     href: "/tractaments/cosmetica/",
     title: "Cosmètica orgànica",
     text: "Fórmules naturals, lliures de tòxics, per cuidar la pell de l'interior cap a l'exterior.",
-    slot: "bellesa.jpg",
+    src: siteImages.home.cosmetics,
     label: "Productes de cosmètica natural Sanna",
   },
   {
     href: "/tractaments/rituals-i-events/",
     title: "Rituals i experiències",
     text: "Tractaments sensorials, cabines dobles i tallers per gaudir sols o en companyia.",
-    slot: "rituals.jpg",
+    src: siteImages.home.rituals,
     label: "Ritual holístic o experiència compartida",
   },
 ]
@@ -53,7 +55,7 @@ export default async function HomePage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <section className="relative min-h-[70vh] overflow-hidden md:min-h-[78vh]">
         <Image
-          src="/images/hero-inici.jpg"
+          src={siteImages.home.hero}
           alt="Entrada de Sanna Benestar a Palamós, amb parets de pedra, orquídies i cosmètica natural"
           fill
           preload
@@ -116,10 +118,9 @@ export default async function HomePage() {
             Quan et prioritzes, és quan et sents millor amb tu mateix.
           </p>
         </div>
-        <ImagePlaceholder
-          label="Interior càlid del centre de Palamós"
-          slot="espai.jpg"
-          aspect="video"
+        <LandingPicture
+          src={siteImages.home.space}
+          alt="Interior càlid del centre de Palamós"
         />
       </section>
 
@@ -134,11 +135,11 @@ export default async function HomePage() {
                 key={pillar.href}
                 className="overflow-hidden rounded-[1.6rem] border border-border bg-background"
               >
-                <ImagePlaceholder
-                  label={pillar.label}
-                  slot={pillar.slot}
+                <LandingPicture
+                  src={pillar.src}
                   aspect="video"
-                  className="rounded-none border-0"
+                  alt={pillar.label}
+                  className="[&>img:object-top] rounded-none border-0"
                 />
                 <div className="p-5">
                   <h3 className="text-2xl">{pillar.title}</h3>
@@ -160,11 +161,12 @@ export default async function HomePage() {
 
       <section className="container-sanna py-16">
         <div className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
-          <ImagePlaceholder
-            label="Detall de textures, olis o plantes de la línia Sanna"
-            slot="productes-oleoserum.jpg"
+          <LandingPicture
+            src={siteImages.home.oleoserum}
+            alt={""}
             aspect="square"
           />
+
           <div>
             <h2 className="text-4xl">Bellesa, equilibri i benestar</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
@@ -209,21 +211,7 @@ export default async function HomePage() {
 
       <section className="container-sanna">
         <h2 className="text-4xl">Preguntes freqüents</h2>
-        <div className="mt-6 grid gap-4">
-          {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="rounded-2xl border border-border bg-card px-5 py-4"
-            >
-              <summary className="cursor-pointer font-medium">
-                {faq.question}
-              </summary>
-              <p className="mt-3 leading-relaxed text-muted-foreground">
-                {faq.answer}
-              </p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion />
       </section>
 
       <section className="container-sanna mt-16 rounded-[1.6rem] border border-border bg-card p-6 md:p-8">

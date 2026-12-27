@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload"
 
-import { slugify } from "../lib/slugify"
+import { slugify } from "../src/modules/blog/domain/slugify"
 
 export const Categories: CollectionConfig = {
   slug: "categories",

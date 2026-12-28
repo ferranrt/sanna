@@ -12,6 +12,7 @@ import { cn } from "@/shared/lib/utils"
 import { PostCard } from "@/modules/blog/ui/post-card"
 import { CtaBand } from "@/modules/site/ui/cta-band"
 import { faqJsonLd, JsonLd } from "@/modules/site/ui/json-ld"
+import { GoogleReviews } from "@/modules/site/ui/google-reviews"
 import { LandingPicture } from "@/modules/site/ui/landing-picture"
 
 export const metadata: Metadata = {
@@ -189,6 +190,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews />
 
       {posts.length > 0 ? (
         <section className="container-sanna pb-16">

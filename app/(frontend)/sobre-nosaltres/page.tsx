@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import { siteImages } from "@/modules/site/domain/images"
 import { CtaBand } from "@/modules/site/ui/cta-band"
+import { GoogleReviews } from "@/modules/site/ui/google-reviews"
 import { PageHero } from "@/modules/site/ui/page-hero"
 import { LandingPicture } from "@/modules/site/ui/landing-picture"
 
@@ -50,6 +51,7 @@ export default function AboutPage() {
           aspect="portrait"
         />
       </section>
+      <GoogleReviews />
       <CtaBand />
     </>
   )

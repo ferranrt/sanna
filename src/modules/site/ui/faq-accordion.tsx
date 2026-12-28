@@ -8,7 +8,7 @@ import { faqs } from "@/modules/site/domain/content"
 
 export function FaqAccordion() {
   return (
-    <Accordion multiple className="mt-6 gap-4">
+    <Accordion multiple hiddenUntilFound className="mt-6 gap-4">
       {faqs.map((faq, index) => (
         <AccordionItem
           key={faq.question}

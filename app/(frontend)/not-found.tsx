@@ -9,8 +9,8 @@ export default function NotFound() {
       <p className="text-xs tracking-[0.22em] text-primary uppercase">404</p>
       <h1 className="mt-3 text-4xl">Aquesta pàgina no existeix</h1>
       <p className="mx-auto mt-4 max-w-lg text-muted-foreground">
-        Potser l&apos;enllaç ha canviat. Torna a l&apos;inici o consulta els
-        tractaments de Sanna.
+        Potser l&apos;enllaç ha canviat. Torna a l&apos;inici de Sanna Benestar
+        o consulta els tractaments del centre de Palamós.
       </p>
       <div className="mt-6 flex justify-center gap-3">
         <Link href="/" className={cn(buttonVariants({ size: "lg" }))}>

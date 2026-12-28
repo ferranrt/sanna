@@ -9,8 +9,8 @@ export function Footer() {
         <div>
           <p className="font-heading text-3xl tracking-[0.18em]">SANNA</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-primary-foreground/80">
-            Centre de bellesa orgànica i benestar a Palamós. Massatges, rituals
-            holístics i cosmètica natural amb una mirada personalitzada.
+            Centre de massatges, facials, rituals i cosmètica orgànica a
+            Palamós. Reserva un tractament o compra productes per a casa.
           </p>
         </div>
         <div>
@@ -40,6 +40,18 @@ export function Footer() {
             </li>
             <li>
               <Link href="/tractaments/cosmetica/">Cosmètica orgànica</Link>
+            </li>
+            <li>
+              <Link href="/botiga/">Botiga</Link>
+            </li>
+            <li>
+              <Link href="/regal/">Targetes regal</Link>
+            </li>
+            <li>
+              <Link href="/recomanador/">Recomanador</Link>
+            </li>
+            <li>
+              <Link href="/compte/">El meu compte</Link>
             </li>
             <li>
               <Link href="/tractaments/rituals-i-events/">

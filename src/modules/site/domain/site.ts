@@ -6,7 +6,7 @@ export const site = {
   locale: "ca_ES",
   language: "ca",
   description:
-    "Centre de bellesa orgànica i benestar a Palamós. Massatges, rituals holístics i cosmètica natural amb una mirada personalitzada. Reserva la teva sessió.",
+    "Sanna Benestar és un centre de massatges, facials, rituals i cosmètica orgànica a Palamós. Reserva un tractament, compra productes o regala una targeta. Carrer Josep Fàbrega i Pou, 32.",
   email: "info@sannabenestar.com",
   phoneDisplay: "607 57 54 25",
   phoneTel: "+34607575425",
@@ -37,14 +37,71 @@ export const navItems = [
   { href: "/contacta/", label: "Contacte" },
 ] as const
 
-export const primaryNav = [
-  { href: "/tractaments/benestar/", label: "Benestar" },
-  { href: "/tractaments/cosmetica/", label: "Cosmètica" },
-  { href: "/tractaments/rituals-i-events/", label: "Rituals" },
-  { href: "/sobre-nosaltres/", label: "Sanna" },
-  { href: "/blog/", label: "Blog" },
-  { href: "/contacta/", label: "Contacte" },
-] as const
+export const headerNav = {
+  groups: [
+    {
+      label: "Tractaments",
+      items: [
+        {
+          href: "/tractaments/",
+          label: "Tots els tractaments",
+          description: "Massatges, facials, cosmètica i rituals a Palamós.",
+        },
+        {
+          href: "/tractaments/benestar/",
+          label: "Benestar",
+          description: "Massatges corporals, facials i massatge per a l'embaràs.",
+        },
+        {
+          href: "/tractaments/cosmetica/",
+          label: "Cosmètica",
+          description: "Facials al centre i cosmètica natural per a casa.",
+        },
+        {
+          href: "/tractaments/rituals-i-events/",
+          label: "Rituals i experiències",
+          description: "Rituals, cabina doble DuoRelax i tallers facials.",
+        },
+      ],
+    },
+    {
+      label: "Botiga",
+      items: [
+        {
+          href: "/botiga/",
+          label: "Cosmètica natural",
+          description: "Compra productes Sanna amb recollida o enviament.",
+        },
+        {
+          href: "/regal/",
+          label: "Targetes regal",
+          description: "Regala un import per a tractaments o cosmètica.",
+        },
+        {
+          href: "/recomanador/",
+          label: "Recomanador",
+          description: "Quatre preguntes per triar sessió, rutina o regal.",
+        },
+      ],
+    },
+    {
+      label: "Sanna",
+      items: [
+        {
+          href: "/sobre-nosaltres/",
+          label: "Sobre nosaltres",
+          description: "Qui som, com treballem i on és el centre.",
+        },
+        {
+          href: "/blog/",
+          label: "Blog",
+          description: "Articles sobre massatges, rituals i cosmètica natural.",
+        },
+      ],
+    },
+  ],
+  links: [{ href: "/contacta/", label: "Contacte" }],
+} as const
 
 export function whatsappLink(message: string) {
   return `${site.whatsapp}?text=${encodeURIComponent(message)}`

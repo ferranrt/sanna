@@ -8,6 +8,13 @@ import {
   mediaUrl,
   type Post,
 } from "@/modules/blog/domain/post"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/shared/ui/card"
 
 export function PostCard({ post }: { post: Post }) {
   const image = isMedia(post.featuredImage) ? post.featuredImage : null
@@ -16,8 +23,8 @@ export function PostCard({ post }: { post: Post }) {
   const date = formatPostDate(post.publishedAt)
 
   return (
-    <article className="overflow-hidden rounded-[1.6rem] border border-border bg-card">
-      <Link href={`/blog/${post.slug}/`} className="block">
+    <Card className="h-full gap-0 py-0">
+      <Link href={`/blog/${post.slug}/`} className="flex h-full flex-col">
         {src ? (
           <div className="relative aspect-[16/10] bg-muted">
             <Image
@@ -31,16 +38,20 @@ export function PostCard({ post }: { post: Post }) {
         ) : (
           <div className="aspect-[16/10] bg-[linear-gradient(145deg,#ead9c8_0%,#d7b8a6_48%,#c4a090_100%)]" />
         )}
-        <div className="p-5">
+        <CardHeader className="pt-5">
           <p className="text-xs tracking-[0.18em] text-primary uppercase">
             {[category?.title, date].filter(Boolean).join(" · ") || "Blog"}
           </p>
-          <h2 className="mt-2 text-2xl">{post.title}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          <CardTitle>
+            <h2 className="text-2xl">{post.title}</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="pb-5">
+          <CardDescription className="text-sm leading-relaxed">
             {post.excerpt}
-          </p>
-        </div>
+          </CardDescription>
+        </CardContent>
       </Link>
-    </article>
+    </Card>
   )
 }

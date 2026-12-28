@@ -48,6 +48,7 @@
 }
 
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --background: #f7f1ea;
   --foreground: #3a2f2b;
   --card: #fffaf6;
@@ -92,6 +93,7 @@
   }
 
   body {
+    position: relative;
     @apply bg-background text-foreground;
   }
 
@@ -113,6 +115,29 @@
 @utility container-sanna {
   margin-inline: auto;
   width: min(1120px, calc(100% - 2rem));
+}
+
+@keyframes sanna-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sanna-reveal {
+  animation: sanna-reveal 180ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sanna-reveal {
+    animation: none;
+  }
 }
 
 .blog-content {

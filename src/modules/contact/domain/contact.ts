@@ -2,7 +2,7 @@ export const contactInterests = [
   "Reservar un tractament",
   "Ritual o DuoRelax",
   "Assessorament de cosmètica",
-  "Xec regal",
+  "Targeta regal",
   "Altres",
 ] as const
 

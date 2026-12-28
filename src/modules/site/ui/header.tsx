@@ -1,10 +1,10 @@
 import Link from "next/link"
+import { CalendarCheck, ShoppingCart, UserRound } from "lucide-react"
 
-import { buttonVariants } from "@/shared/ui/button"
-import { primaryNav, site, whatsappLink } from "@/modules/site/domain/site"
-import { cn } from "@/shared/lib/utils"
+import { site } from "@/modules/site/domain/site"
+import { Button } from "@/shared/ui/button"
 import { MobileNav } from "./mobile-nav"
-import { Calendar, CalendarCheck } from "lucide-react"
+import { SiteNav } from "./site-nav"
 
 export function Header() {
   return (
@@ -16,43 +16,45 @@ export function Header() {
         Saltar al contingut
       </a>
       <div className="relative container-sanna flex h-20 items-center justify-between gap-4">
-        <Link href="/" className="flex min-w-0 flex-col leading-none">
+        <Link href="/" className="flex shrink-0 flex-col leading-none">
           <span className="font-heading text-3xl tracking-[0.18em] text-primary">
             SANNA
           </span>
-          <span className="mt-1 text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+          <span className="mt-1 text-[11px] tracking-[0.16em] whitespace-nowrap text-muted-foreground uppercase">
             Benestar i bellesa orgànica
           </span>
         </Link>
-        <nav
-          className="hidden items-center gap-6 md:flex"
-          aria-label="Navegació principal"
-        >
-          {primaryNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-foreground/80 transition-colors hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <SiteNav />
         <div className="flex items-center gap-2">
-          <a
-            href={whatsappLink(
-              "Hola Sanna, voldria reservar una sessió al centre de Palamós."
-            )}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "hidden sm:inline-flex"
-            )}
-            target="_blank"
-            rel="noreferrer"
+          <Button
+            render={<Link href="/compte/" />}
+            nativeButton={false}
+            variant="ghost"
+            size="icon-lg"
+            className="hidden md:inline-flex"
           >
-            <CalendarCheck />
+            <UserRound />
+            <span className="sr-only">El meu compte</span>
+          </Button>
+          <Button
+            render={<Link href="/cistella/" />}
+            nativeButton={false}
+            variant="contrast"
+            size="lg"
+            className="hidden md:inline-flex"
+          >
+            <ShoppingCart data-icon="inline-start" />
+            Cistella
+          </Button>
+          <Button
+            render={<Link href="/botiga/" />}
+            nativeButton={false}
+            size="lg"
+            className="hidden md:inline-flex"
+          >
+            <CalendarCheck data-icon="inline-start" />
             Reservar
-          </a>
+          </Button>
           <MobileNav />
         </div>
         <span className="sr-only">{site.legalName}</span>

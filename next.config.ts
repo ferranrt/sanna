@@ -3,6 +3,10 @@ import { withPayload } from "@payloadcms/next/withPayload"
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  allowedDevOrigins: ["127.0.0.1"],
+  experimental: {
+    reactDebugChannel: false,
+  },
   images: {
     remotePatterns: [
       {

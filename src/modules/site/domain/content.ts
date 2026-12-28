@@ -149,7 +149,7 @@ export const productGroups: ProductGroup[] = [
     id: "neteja",
     title: "Netejador, tònic i sèrum",
     intro:
-      "Una rutina senzilla per netejar, equilibrar i preparar la pell cada dia.",
+      "Primer pas de la rutina facial Sanna: netejar, equilibrar i preparar la pell cada dia.",
     imageLabel: "Foto de Sabes de bambú i Llet virginal bambú",
     products: [
       {
@@ -175,7 +175,8 @@ export const productGroups: ProductGroup[] = [
   {
     id: "oleoserum",
     title: "Oleosèrum",
-    intro: "Un oli revitalitzant per nodrir, calmar i retornar lluminositat.",
+    intro:
+      "Oli facial per nodrir, calmar i retornar lluminositat a la pell.",
     imageLabel: "Foto de l'oleosèrum Sanna",
     products: [
       {
@@ -193,7 +194,7 @@ export const productGroups: ProductGroup[] = [
     id: "sensibilitat",
     title: "Pells sensibles",
     intro:
-      "Fórmules calmants per a pells reactives, seques o que necessiten més confort.",
+      "Productes calmants per a pells reactives, seques o que necessiten més confort.",
     imageLabel: "Foto dels productes per a pell sensible",
     products: [
       {
@@ -218,7 +219,7 @@ export const productGroups: ProductGroup[] = [
   {
     id: "emulsions",
     title: "Emulsions que hidraten i nodreixen",
-    intro: "Cremes facials per calmar, reafirmar i unificar el to.",
+    intro: "Cremes facials Sanna per hidratar, reafirmar i unificar el to.",
     imageLabel: "Foto de les emulsions facials Sanna",
     products: [
       {
@@ -251,7 +252,7 @@ export const productGroups: ProductGroup[] = [
     id: "sol",
     title: "Abans, durant i després del sol",
     intro:
-      "Cures solars amb cosmètica natural per preparar, protegir i regenerar la pell.",
+      "Cremes solars de cosmètica natural per preparar, protegir i regenerar la pell.",
     imageLabel: "Foto dels productes solars Sanna",
     products: [
       {
@@ -275,7 +276,8 @@ export const productGroups: ProductGroup[] = [
   {
     id: "cos",
     title: "Cura corporal",
-    intro: "Emulsions per reafirmar, drenar i cuidar les zones més castigades.",
+    intro:
+      "Emulsions corporals per reafirmar, drenar i cuidar cames, mans i peus.",
     imageLabel: "Foto de les emulsions corporals Sanna",
     products: [
       {
@@ -300,28 +302,43 @@ export const productGroups: ProductGroup[] = [
 
 export const faqs = [
   {
-    question: "Com puc reservar una sessió a Sanna Benestar?",
+    question: "Com puc reservar un tractament a Sanna Benestar?",
     answer:
-      "Pots reservar amb el formulari de contacte, per WhatsApp, telèfon o correu electrònic. Truca o escriu al 607 57 54 25 o a info@sannabenestar.com i t'indiquem disponibilitat.",
+      "Pots reservar en línia des de la botiga o des de la fitxa de cada tractament: tries dia i hora, i pagues amb targeta o al centre. En una mateixa comanda pots afegir diverses reserves, cadascuna amb el seu horari. També pots escriure pel formulari de contacte, per WhatsApp o trucar al 607 57 54 25, o enviar un correu a info@sannabenestar.com.",
   },
   {
     question: "On és el centre de bellesa Sanna?",
     answer:
-      "Som al Carrer Josep Fàbrega i Pou, 32, 17230 Palamós, Girona. Un espai de calma per a massatges, rituals i assessorament en cosmètica orgànica.",
+      "Sanna Benestar és al Carrer Josep Fàbrega i Pou, 32, 17230 Palamós, Girona. Al centre s'hi fan massatges, facials, rituals i assessorament de cosmètica orgànica.",
   },
   {
     question: "Quina és la política de cancel·lació?",
     answer:
-      "Et demanem avisar amb un mínim de 24 hores si no pots venir. Si tens un xec regal i cancel·les amb menys de 24 hores o no et presentes, el servei queda marcat com a realitzat.",
+      "Si no pots venir, avisa amb un mínim de 24 hores. Si la reserva s'ha pagat amb una targeta regal i cancel·les amb menys de 24 hores, o no et presentes, el servei queda marcat com a realitzat.",
   },
   {
     question: "Feu enviaments de cosmètica natural?",
     answer:
-      "Sí. Enviem els productes Sanna perquè puguis continuar la cura a casa, amb el mateix assessorament personalitzat que al centre.",
+      "Sí. Els productes de cosmètica Sanna es poden recollir al centre de Palamós o demanar amb enviament. Els massatges, facials i rituals es fan al centre.",
   },
   {
     question: "El massatge Dolça mare és per a qualsevol moment de l'embaràs?",
     answer:
-      "Està indicat a partir del segon trimestre. Si tens qualsevol dubte o condició mèdica, consulta-ho abans de reservar.",
+      "El massatge Dolça mare està indicat a partir del segon trimestre d'embaràs. Si tens qualsevol dubte o una condició mèdica, consulta-ho abans de reservar.",
+  },
+  {
+    question: "Puc pagar un tractament en línia?",
+    answer:
+      "Sí. A la botiga pots pagar amb targeta. En els tractaments també pots reservar l'hora i pagar al centre de Palamós.",
+  },
+  {
+    question: "Com funcionen les targetes regal de Sanna?",
+    answer:
+      "A la pàgina de targetes regal tries un import. Després del pagament reps un codi per correu electrònic i el pots fer servir en una compra de cosmètica o en una reserva de tractament.",
+  },
+  {
+    question: "Cal crear un compte per comprar o reservar?",
+    answer:
+      "No. Pots comprar i reservar com a convidat amb el correu i el telèfon. El compte és opcional i serveix per consultar comandes, cites i targetes regal.",
   },
 ]

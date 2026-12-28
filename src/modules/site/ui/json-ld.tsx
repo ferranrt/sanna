@@ -1,3 +1,4 @@
+import { googleReviews } from "@/modules/site/domain/reviews"
 import { siteImages } from "@/modules/site/domain/images"
 import { site } from "@/modules/site/domain/site"
 
@@ -31,15 +32,22 @@ export function localBusinessJsonLd() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 41.848,
-      longitude: 3.13,
+      latitude: 41.8486702,
+      longitude: 3.1311997,
     },
-    sameAs: [site.instagram],
+    sameAs: [site.instagram, googleReviews.reviewsUrl],
     priceRange: "€€",
-    areaServed: {
-      "@type": "City",
-      name: "Palamós",
-    },
+    hasMap: googleReviews.reviewsUrl,
+    areaServed: [
+      { "@type": "City", name: "Palamós" },
+      { "@type": "AdministrativeArea", name: "Costa Brava" },
+    ],
+    knowsAbout: [
+      "massatges",
+      "tractaments facials",
+      "rituals holístics",
+      "cosmètica orgànica",
+    ],
   }
 }
 

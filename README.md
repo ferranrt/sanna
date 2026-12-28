@@ -40,6 +40,8 @@ Payload es manté a l'arrel (`payload.config.ts`, `collections/`, `payload-types
 
 Els articles del blog es gestionen amb Payload CMS. Les imatges es desen a `/media` en local, o a Supabase Storage si configures les variables `S3_*`.
 
+La botiga, les reserves, els pagaments i el panell `/gestio/` usen l'esquema `commerce` al mateix Postgres. Executa `pnpm setup:commerce` després de configurar `DATABASE_URL`. El pagament online necessita `STRIPE_SECRET_KEY` i `STRIPE_WEBHOOK_SECRET`. Sense Stripe, els tractaments es poden reservar amb pagament al centre.
+
 Les fotografies actives es desen a `public/images/` i es referencien des de `src/modules/site/domain/images.ts`. Les que no s'usen ara són a `public/images/stock/`.
 
 ## Formulari de contacte
@@ -64,6 +66,14 @@ Per canviar una fotografia, actualitza el fitxer a `public/images/` i la ruta co
 - `/sobre-nosaltres/`
 - `/blog/`
 - `/contacta/`
+- `/botiga/` catàleg de productes, tractaments i targetes
+- `/cistella/` i `/checkout/`
+- `/reserva/[slug]/` reserva d'un tractament
+- `/regal/` targetes regal
+- `/recomanador/` qüestionari de recomanació
+- `/compte/` compte opcional del client
+- `/valoracio/[token]/` enllaç d'un sol ús per valorar una compra
+- `/gestio/` panell del personal, fora de Payload
 - `/admin/` panell de Payload
 - `/branding/` directrius de marca i UI compartida
 - pàgines legals

@@ -3,11 +3,17 @@ import type { Metadata } from "next"
 import { CtaBand } from "@/modules/site/ui/cta-band"
 import { PostCard } from "@/modules/blog/ui/post-card"
 import { getPublishedPosts } from "@/modules/blog/application/get-published-posts"
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/shared/ui/empty"
 
 export const metadata: Metadata = {
-  title: "Blog de benestar i bellesa orgànica",
+  title: "Blog de benestar, rituals i cosmètica natural",
   description:
-    "Articles de Sanna Benestar sobre massatges, rituals, cosmètica natural i cura quotidiana a Palamós.",
+    "Blog de Sanna Benestar a Palamós: articles sobre massatges, rituals, cosmètica natural i cura quotidiana de la pell.",
   alternates: { canonical: "/blog/" },
 }
 
@@ -20,14 +26,14 @@ export default async function BlogPage() {
     <>
       <section className="container-sanna py-12 md:py-16">
         <p className="text-xs tracking-[0.22em] text-primary uppercase">
-          Diari de Sanna
+          Blog de Sanna
         </p>
         <h1 className="mt-3 max-w-3xl text-4xl leading-tight text-balance md:text-5xl">
-          Consells de benestar, rituals i cosmètica natural
+          Blog de benestar, rituals i cosmètica natural
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Un espai per compartir cures, idees i petites pauses al voltant del
-          benestar i la bellesa orgànica.
+          Articles de Sanna Benestar sobre massatges, rituals, cosmètica
+          orgànica i cures quotidianes. El centre és a Palamós.
         </p>
       </section>
 
@@ -39,12 +45,15 @@ export default async function BlogPage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-[1.6rem] border border-dashed border-border bg-card px-6 py-12 text-center">
-            <h2 className="text-3xl">Encara no hi ha articles publicats</h2>
-            <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-              Aviat compartirem consells de cura, rituals i cosmètica natural.
-            </p>
-          </div>
+          <Empty className="border border-dashed">
+            <EmptyHeader>
+              <EmptyTitle>Encara no hi ha articles publicats</EmptyTitle>
+              <EmptyDescription>
+                Quan publiquem un article sobre massatges, rituals o cosmètica
+                natural, apareixerà en aquesta pàgina.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         )}
       </section>
 

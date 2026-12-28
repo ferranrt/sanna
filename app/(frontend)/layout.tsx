@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Cormorant_Garamond, Outfit } from "next/font/google"
+import { Cormorant_Garamond, Outfit, Merriweather } from "next/font/google"
 
 import "../globals.css"
 
@@ -15,7 +15,7 @@ const outfit = Outfit({
   variable: "--font-sans",
 })
 
-const cormorant = Cormorant_Garamond({
+const cormorant = Merriweather({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-heading",
@@ -25,16 +25,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: "Sanna Benestar | Centre de bellesa orgànica a Palamós",
-    template: "%s | Sanna Benestar Palamós",
+    template: "%s | Sanna Benestar",
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
     "centre de bellesa Palamós",
     "massatges Palamós",
-    "cosmètica orgànica",
+    "facials Palamós",
+    "cosmètica orgànica Palamós",
     "benestar Costa Brava",
     "rituals holístics",
+    "targeta regal massatge Palamós",
     "Sanna Benestar",
   ],
   authors: [{ name: site.legalName }],
@@ -80,7 +82,9 @@ export default function RootLayout({
       <body className="min-h-svh font-sans">
         <JsonLd data={localBusinessJsonLd()} />
         <Header />
-        <main id="contingut">{children}</main>
+        <main id="contingut" className="bg-white">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

@@ -1,13 +1,13 @@
 import Link from "next/link"
 
 import { buttonVariants } from "@/shared/ui/button"
-import { site, whatsappLink } from "@/modules/site/domain/site"
+import { whatsappLink } from "@/modules/site/domain/site"
 import { cn } from "@/shared/lib/utils"
 import { Bubbles } from "lucide-react"
 
 export function CtaBand({
-  title = "Reserva el teu moment a Sanna",
-  text = "Explica'ns què necessites i t'ajudem a triar el tractament o la rutina que millor s'adapta a tu.",
+  title = "Reserva un tractament o demana assessorament",
+  text = "Pots reservar en línia a la botiga, o escriure'ns per triar el massatge, el facial o la rutina que millor s'adapta a tu.",
 }: {
   title?: string
   text?: string
@@ -27,11 +27,20 @@ export function CtaBand({
             rel="noreferrer"
           >
             <Bubbles />
-            {`Envian's un WhatsApp`}
+            Envia&apos;ns un WhatsApp
           </a>
           <Link
-            href="/contacta/"
+            href="/botiga/"
             className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
+          >
+            Reservar en línia
+          </Link>
+          <Link
+            href="/contacta/"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            )}
           >
             Anar a contacte
           </Link>

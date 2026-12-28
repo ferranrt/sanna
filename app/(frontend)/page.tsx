@@ -3,6 +3,14 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { buttonVariants } from "@/shared/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/shared/ui/card"
 import { faqs } from "@/modules/site/domain/content"
 import { FaqAccordion } from "@/modules/site/ui/faq-accordion"
 import { getPublishedPosts } from "@/modules/blog/application/get-published-posts"
@@ -18,7 +26,7 @@ import { LandingPicture } from "@/modules/site/ui/landing-picture"
 export const metadata: Metadata = {
   title: "Sanna Benestar | Centre de bellesa orgànica a Palamós",
   description:
-    "Centre de bellesa i benestar a Palamós. Massatges, rituals holístics i cosmètica natural per recuperar l'equilibri del cos i la lluminositat de la pell.",
+    "Sanna Benestar, centre de massatges, facials, rituals i cosmètica orgànica a Palamós. Reserva un tractament, compra productes o regala una targeta.",
   alternates: { canonical: "/" },
 }
 
@@ -26,23 +34,26 @@ const pillars = [
   {
     href: "/tractaments/benestar/",
     title: "Benestar corporal i facial",
-    text: "Massatges i facials personalitzats per alliberar tensions, drenar i retornar la calma.",
+    text: "Massatges corporals i facials a Palamós per alliberar tensions, drenar i cuidar la pell.",
     src: siteImages.home.wellness,
     label: "Sessió de massatge o facial al centre",
+    cta: "Veure massatges i facials",
   },
   {
     href: "/tractaments/cosmetica/",
     title: "Cosmètica orgànica",
-    text: "Fórmules naturals, lliures de tòxics, per cuidar la pell de l'interior cap a l'exterior.",
+    text: "Cosmètica natural Sanna, lliure de tòxics, per continuar la cura de la pell a casa.",
     src: siteImages.home.cosmetics,
     label: "Productes de cosmètica natural Sanna",
+    cta: "Veure la cosmètica Sanna",
   },
   {
     href: "/tractaments/rituals-i-events/",
     title: "Rituals i experiències",
-    text: "Tractaments sensorials, cabines dobles i tallers per gaudir sols o en companyia.",
+    text: "Rituals holístics, cabina doble DuoRelax i tallers facials, sols o en companyia.",
     src: siteImages.home.rituals,
     label: "Ritual holístic o experiència compartida",
+    cta: "Veure rituals i experiències",
   },
 ]
 
@@ -74,9 +85,9 @@ export default async function HomePage() {
               Centre de bellesa orgànica i benestar a Palamós
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-white/90">
-              Un oasi de calma on la bellesa i el benestar treballen junts.
-              Cosmètica natural, massatges i rituals per recuperar
-              l&apos;harmonia del cos i l&apos;equilibri de la ment.
+              Massatges, facials, rituals i cosmètica natural al Carrer Josep
+              Fàbrega i Pou, 32. Pots reservar un tractament en línia, comprar
+              productes per a casa o demanar assessorament.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
@@ -89,13 +100,13 @@ export default async function HomePage() {
                 Veure tractaments
               </Link>
               <Link
-                href="/contacta/"
+                href="/botiga/"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "border-white/50 bg-transparent text-white hover:bg-white/10 hover:text-white"
                 )}
               >
-                Reservar cita
+                Reservar un tractament
               </Link>
             </div>
           </div>
@@ -107,13 +118,14 @@ export default async function HomePage() {
           <p className="text-xs tracking-[0.22em] text-primary uppercase">
             Sanna Benestar
           </p>
-          <h2 className="mt-3 text-4xl">Recupera l&apos;equilibri natural</h2>
+          <h2 className="mt-3 text-4xl">
+            Massatges, pell i calma en un mateix centre
+          </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            El ritme de vida, l&apos;alimentació, la manca de descans o alguns
-            problemes de salut poden desequilibrar el cos, tant a nivell físic
-            com emocional. A Sanna t&apos;acompanyem a recuperar la lluminositat
-            de la pell i la calma interior, amb una visió holística,
-            personalitzada i sostenible.
+            A Sanna Benestar treballem el cos i la pell amb una mirada
+            personalitzada. Si arribes amb tensions, cansament o una pell que
+            demana cura, t&apos;ajudem a triar un massatge, un facial o una
+            rutina de cosmètica natural.
           </p>
           <p className="mt-4 text-foreground/80 italic">
             Quan et prioritzes, és quan et sents millor amb tu mateix.
@@ -128,33 +140,36 @@ export default async function HomePage() {
       <section className="bg-card/70 py-16">
         <div className="container-sanna">
           <h2 className="max-w-2xl text-4xl">
-            Tres maneres de cuidar-te a Sanna
+            Tractaments, cosmètica i rituals a Sanna
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {pillars.map((pillar) => (
-              <article
-                key={pillar.href}
-                className="overflow-hidden rounded-[1.6rem] border border-border bg-background"
-              >
+              <Card key={pillar.href} className="h-full gap-0 py-0">
                 <LandingPicture
                   src={pillar.src}
                   aspect="video"
                   alt={pillar.label}
                   className="[&>img:object-top] rounded-none border-0"
                 />
-                <div className="p-5">
-                  <h3 className="text-2xl">{pillar.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <CardHeader className="pt-5">
+                  <CardTitle>
+                    <h3 className="text-2xl">{pillar.title}</h3>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-sm leading-relaxed">
                     {pillar.text}
-                  </p>
+                  </CardDescription>
+                </CardContent>
+                <CardFooter className="pb-5">
                   <Link
                     href={pillar.href}
-                    className="mt-4 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+                    className="text-sm font-medium text-primary underline-offset-4 hover:underline"
                   >
-                    Descobrir
+                    {pillar.cta}
                   </Link>
-                </div>
-              </article>
+                </CardFooter>
+              </Card>
             ))}
           </div>
         </div>
@@ -164,22 +179,23 @@ export default async function HomePage() {
         <div className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
           <LandingPicture
             src={siteImages.home.oleoserum}
-            alt={""}
+            alt="Oleosèrum i productes de cosmètica natural Sanna"
             aspect="square"
           />
 
           <div>
-            <h2 className="text-4xl">Bellesa, equilibri i benestar</h2>
+            <h2 className="text-4xl">
+              Cosmètica natural per continuar la cura a casa
+            </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              El propòsit de Sanna és acompanyar-te amb joies vegetals i una
-              mirada integral de les necessitats del cos. La pell reflecteix
-              l&apos;estat anímic: deshidratació, flacciditat o cansament. El
-              secret és entendre l&apos;origen per embellir de dins cap enfora.
+              La línia Sanna és cosmètica orgànica per a la cura diària de la
+              pell: neteja, olis, cremes i productes corporals. L&apos;objectiu
+              és entendre què necessita la pell i proposar una rutina clara.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Treballem amb productes naturals, lliures de tòxics, i promovem
-              una bellesa orgànica i artesanal. El compromís és cuidar-te a tu i
-              també el medi ambient.
+              Treballem amb productes naturals, lliures de tòxics. Cada
+              tractament, ritual o rutina es pensa per a la persona que tenim
+              davant, al centre de Palamós o amb enviament a casa.
             </p>
             <Link
               href="/sobre-nosaltres/"
@@ -213,26 +229,32 @@ export default async function HomePage() {
       ) : null}
 
       <section className="container-sanna">
-        <h2 className="text-4xl">Preguntes freqüents</h2>
+        <h2 className="text-4xl">Preguntes freqüents sobre Sanna</h2>
         <FaqAccordion />
       </section>
 
-      <section className="container-sanna mt-16 rounded-[1.6rem] border border-border bg-card p-6 md:p-8">
-        <h2 className="text-3xl">Política de cancel·lació</h2>
-        <p className="mt-4 leading-relaxed text-muted-foreground">
-          Et demanem responsabilitat amb les cites. Si no et presentes o
-          cancel·les sense avisar amb un mínim de 24 hores, no podrem oferir
-          aquell espai a una altra persona. Valora el temps de les terapeutes i
-          de qui no ha pogut reservar.
-        </p>
-        <p className="mt-3 leading-relaxed text-muted-foreground">
-          Si tens una reserva amb xec regal, pots cancel·lar fins a 24 hores
-          abans. Amb menys antelació, o si no et presentes, el servei queda
-          marcat com a realitzat.
-        </p>
-        <p className="mt-4 text-sm">
-          {site.address.full} · {site.phoneDisplay}
-        </p>
+      <section className="container-sanna mt-16">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2 className="text-3xl">Política de cancel·lació</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <p className="leading-relaxed text-muted-foreground">
+              Si no pots venir a la cita, avisa amb un mínim de 24 hores. Així
+              podem oferir aquell espai a una altra persona.
+            </p>
+            <p className="leading-relaxed text-muted-foreground">
+              Si la reserva s&apos;ha pagat amb una targeta regal, pots cancel·lar
+              fins a 24 hores abans. Amb menys antelació, o si no et presentes, el
+              servei queda marcat com a realitzat.
+            </p>
+            <p className="text-sm">
+              {site.address.full} · {site.phoneDisplay}
+            </p>
+          </CardContent>
+        </Card>
       </section>
 
       <CtaBand />
